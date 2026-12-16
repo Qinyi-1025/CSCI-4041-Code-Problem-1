@@ -1,2 +1,6 @@
 group,start,end
+Group E,10:10,10:30
+Group A,09:00,10:30
+Group D,09:40,10:00
 Group B,09:10,09:30
+Group C,09:39,09:50

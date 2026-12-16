@@ -8,17 +8,22 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Study Room Scheduler");
 
+        List<Booking> bookings = new ArrayList<>();
+
         BufferedReader reader = Files.newBufferedReader(Path.of("bookings.csv"));
         reader.readLine(); // Skip the CSV header.
-        String bookingRow = reader.readLine();
 
-        if (bookingRow != null) {
+        String bookingRow;
+        while ((bookingRow = reader.readLine()) != null) {
             String[] fields = bookingRow.split(",");
             String groupName = fields[0];
             LocalTime startTime = LocalTime.parse(fields[1]);
             LocalTime endTime = LocalTime.parse(fields[2]);
 
-            Booking booking = new Booking(groupName, startTime, endTime);
+            bookings.add(new Booking(groupName, startTime, endTime));
+        }
+
+        for (Booking booking : bookings) {
             System.out.println(booking);
         }
     }
