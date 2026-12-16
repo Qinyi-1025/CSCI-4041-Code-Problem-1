@@ -13,7 +13,13 @@ public class Main {
         String bookingRow = reader.readLine();
 
         if (bookingRow != null) {
-            System.out.println(bookingRow);
+            String[] fields = bookingRow.split(",");
+            String groupName = fields[0];
+            LocalTime startTime = LocalTime.parse(fields[1]);
+            LocalTime endTime = LocalTime.parse(fields[2]);
+
+            Booking booking = new Booking(groupName, startTime, endTime);
+            System.out.println(booking);
         }
     }
 }
