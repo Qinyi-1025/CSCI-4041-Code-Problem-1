@@ -3,9 +3,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalTime;
+import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         System.out.println("Study Room Scheduler");
 
         List<Booking> bookings = new ArrayList<>();
@@ -22,6 +25,9 @@ public class Main {
 
             bookings.add(new Booking(groupName, startTime, endTime));
         }
+
+        // Earliest finish goes first so the scheduler can leave more time for later bookings.
+        bookings.sort(Comparator.comparing(Booking::getEndTime));
 
         for (Booking booking : bookings) {
             System.out.println(booking);
