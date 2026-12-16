@@ -41,6 +41,8 @@ public class Main {
             }
         }
 
+        System.out.println("\nAccepted Bookings");
+
         for (Booking booking : acceptedBookings) {
             System.out.println(booking);
         }
