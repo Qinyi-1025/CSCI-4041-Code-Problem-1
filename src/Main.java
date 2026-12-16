@@ -30,12 +30,20 @@ public class Main {
         // Earliest finish goes first so the scheduler can leave more time for later bookings.
         bookings.sort(Comparator.comparing(Booking::getEndTime));
 
-        for (Booking booking : bookings) {
-            System.out.println(booking);
+        List<Booking> acceptedBookings = new ArrayList<>();
+        Booking lastAccepted = null;
+
+        for (Booking candidate : bookings) {
+            // Take the earliest request that leaves enough time after the last booking.
+            if (lastAccepted == null || canFollow(lastAccepted, candidate)) {
+                acceptedBookings.add(candidate);
+                lastAccepted = candidate;
+            }
         }
 
-        System.out.println("Can C follow B? " + canFollow(bookings.get(0), bookings.get(1)));
-        System.out.println("Can D follow B? " + canFollow(bookings.get(0), bookings.get(2)));
+        for (Booking booking : acceptedBookings) {
+            System.out.println(booking);
+        }
     }
 
     private static boolean canFollow(Booking lastAccepted, Booking candidate) {
