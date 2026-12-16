@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalTime;
+import java.time.Duration;
 import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,5 +33,18 @@ public class Main {
         for (Booking booking : bookings) {
             System.out.println(booking);
         }
+
+        System.out.println("Can C follow B? " + canFollow(bookings.get(0), bookings.get(1)));
+        System.out.println("Can D follow B? " + canFollow(bookings.get(0), bookings.get(2)));
+    }
+
+    private static boolean canFollow(Booking lastAccepted, Booking candidate) {
+        // Measure the gap from the accepted booking's end to the candidate's start.
+        long gapMinutes = Duration.between(
+                lastAccepted.getEndTime(),
+                candidate.getStartTime()
+        ).toMinutes();
+
+        return gapMinutes >= 10;
     }
 }
